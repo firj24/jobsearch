@@ -1,0 +1,458 @@
+/* static/css/style.css */
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap');
+
+/* Root Variables for Consistent Theming */
+:root {
+    --primary-color: #2c3e50; /* Dark Blue */
+    --secondary-color: #18bc9c; /* Teal */
+    --accent-color: #e74c3c; /* Red */
+    --background-color: #ecf0f1; /* Light Gray */
+    --text-color: #2c3e50; /* Dark Blue */
+    --text-light: #ffffff; /* White */
+    --hover-color: #16a085; /* Darker Teal */
+    --border-color: #bdc3c7; /* Gray */
+    --box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --transition-speed: 0.3s;
+
+    /* Additional Text Variables */
+    --text-muted: #7f8c8d; /* Muted Text */
+    --text-muted-dark: #95a5a6; /* Lighter muted text for dark mode */
+}
+
+/* Dark Mode Variables */
+[data-theme="dark"] {
+    --primary-color: #34495e; /* Dark Blue */
+    --secondary-color: #16a085; /* Darker Teal */
+    --accent-color: #c0392b; /* Dark Red */
+    --background-color: #2c3e50; /* Dark Blue */
+    --text-color: #ecf0f1; /* Light Gray */
+    --text-light: #2c3e50; /* Dark Blue */
+    --hover-color: #1abc9c; /* Lighter Teal */
+    --border-color: #7f8c8d; /* Dark Gray */
+    --text-muted: #95a5a6; /* Adjusted for better visibility */
+    --text-muted-dark: #bdc3c7; /* Even lighter for dark mode */
+}
+
+/* Global Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] h1, 
+[data-theme="dark"] h2, 
+[data-theme="dark"] h3, 
+[data-theme="dark"] h4, 
+[data-theme="dark"] h5, 
+[data-theme="dark"] h6 {
+    color: var(--text-light);
+}
+
+a {
+    text-decoration: none;
+    color: var(--secondary-color);
+    transition: color var(--transition-speed);
+}
+
+a:hover {
+    color: var(--hover-color);
+}
+
+button, .btn {
+    font-family: 'Poppins', sans-serif;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    color: var(--text-light);
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-2px);
+}
+
+/* Navbar Styling */
+.navbar {
+    background-color: var(--primary-color);
+    padding: 1rem 2rem;
+    transition: background-color var(--transition-speed);
+}
+
+.navbar-brand {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: var(--text-light) !important;
+    transition: color var(--transition-speed);
+}
+
+.navbar-brand:hover {
+    color: var(--hover-color) !important;
+}
+
+.nav-link {
+    color: var(--text-light) !important;
+    font-weight: 500;
+    margin-left: 1rem;
+    transition: color var(--transition-speed);
+}
+
+.nav-link:hover {
+    color: var(--secondary-color) !important;
+}
+
+.dropdown-menu {
+    background-color: var(--background-color);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--box-shadow);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.dropdown-menu a.dropdown-item {
+    color: var(--text-color) !important;
+    background-color: var(--background-color) !important;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.dropdown-menu a.dropdown-item:hover {
+    color: var(--text-light) !important;
+    background-color: var(--secondary-color) !important;
+}
+
+[data-theme="dark"] .dropdown-menu a.dropdown-item {
+    color: var(--text-muted-dark) !important; /* Adjust for dark mode */
+}
+
+.form-check-label {
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .form-check-label {
+    color: var(--text-light);
+}
+
+/* Form Styling */
+form input[type="text"], form select {
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    background-color: #ffffff;
+    color: var(--text-color);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed);
+}
+
+[data-theme="dark"] form input[type="text"], 
+[data-theme="dark"] form select {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+form input[type="text"]:focus, form select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(24, 188, 156, 0.25); /* Teal Shadow */
+    outline: none;
+}
+
+.btn-primary {
+    background-color: var(--secondary-color);
+    border: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.btn-primary:hover {
+    background-color: var(--hover-color);
+}
+
+.btn-secondary {
+    background-color: var(--primary-color);
+    border: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.btn-secondary:hover {
+    background-color: var(--hover-color);
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    border-radius: 1rem;
+    box-shadow: var(--box-shadow);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed), background-color var(--transition-speed), color var(--transition-speed);
+    background-color: #ffffff;
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .card {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.card-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .card-title {
+    color: var(--text-light);
+}
+
+.card-text {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .card-text {
+    color: var(--text-muted-dark);
+}
+
+.card-footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--border-color);
+    text-align: right;
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+[data-theme="dark"] .card-footer {
+    background-color: var(--primary-color);
+    border-top: 1px solid var(--border-color);
+}
+
+/* Modal Styling */
+.modal-content {
+    border-radius: 1rem;
+    box-shadow: var(--box-shadow);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+.modal-header {
+    border-bottom: none;
+}
+
+.modal-title {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .modal-title {
+    color: var(--text-light);
+}
+
+.modal-body {
+    font-size: 1rem;
+    color: var(--text-muted);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .modal-body {
+    color: var(--text-muted-dark);
+}
+
+.modal-footer {
+    border-top: none;
+}
+
+.modal-footer .btn-secondary {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+[data-theme="dark"] .modal-footer .btn-secondary {
+    background-color: var(--hover-color);
+}
+
+/* Autocomplete Styling */
+.autocomplete-items {
+    position: absolute;
+    border: 1px solid #ddd;
+    border-top: none;
+    z-index: 99;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #ffffff;
+    max-height: 200px;
+    overflow-y: auto;
+    border-radius: 0 0 0.5rem 0.5rem;
+    box-shadow: var(--box-shadow);
+    transition: background-color var(--transition-speed), border-color var(--transition-speed);
+}
+
+[data-theme="dark"] .autocomplete-items {
+    background-color: var(--primary-color);
+    border: 1px solid var(--border-color);
+}
+
+.autocomplete-items div {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    color: var(--text-color);
+}
+
+[data-theme="dark"] .autocomplete-items div {
+    color: var(--text-light);
+}
+
+.autocomplete-items div:hover {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+}
+
+[data-theme="dark"] .autocomplete-items div:hover {
+    background-color: var(--hover-color);
+    color: var(--text-light);
+}
+
+/* Scroll-to-Top Button Styling */
+#scrollToTopBtn {
+    background-color: var(--secondary-color);
+    color: var(--text-light);
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.3s ease, background-color var(--transition-speed);
+    display: none; /* Hidden by default */
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    z-index: 99;
+    box-shadow: var(--box-shadow);
+}
+
+#scrollToTopBtn:hover {
+    background-color: var(--hover-color);
+}
+
+/* Pagination Styling */
+.pagination {
+    margin-top: 1rem;
+}
+
+.pagination .page-link {
+    color: var(--primary-color);
+    background-color: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+[data-theme="dark"] .pagination .page-link {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: #ffffff;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: var(--text-muted);
+    pointer-events: none;
+    background-color: #ffffff;
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .pagination .page-item.disabled .page-link {
+    color: var(--text-muted-dark);
+    background-color: var(--primary-color);
+    border-color: var(--border-color);
+}
+
+/* Footer Styling */
+footer {
+    background-color: #ffffff;
+    padding: 1.5rem 0;
+    box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.05);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+[data-theme="dark"] footer {
+    background-color: var(--primary-color);
+}
+
+footer p {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] footer p {
+    color: var(--text-muted-dark);
+}
+
+/* Dark Mode Toggle Styling */
+.form-check-label {
+    cursor: pointer;
+    color: var(--text-color);
+    transition: color var(--transition-speed);
+}
+
+[data-theme="dark"] .form-check-label {
+    color: var(--text-light);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .navbar-brand {
+        font-size: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.3rem;
+    }
+
+    .btn-primary, .btn-secondary {
+        width: 100%;
+        margin-top: 0.5rem;
+    }
+
+    #scrollToTopBtn {
+        width: 40px;
+        height: 40px;
+        bottom: 20px;
+        right: 20px;
+    }
+    
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <!-- Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ job.job_title }} - Job Search</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AOS CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+            <div class="container">
+                <a class="navbar-brand" href="/">Job Search</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavDropdown" 
+                    aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNavDropdown">
+                    <ul class="navbar-nav ms-auto align-items-center">
+                        <!-- Home Link -->
+                        <li class="nav-item">
+                            <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="/">Home</a>
+                        </li>
+                        <!-- Categories Dropdown -->
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle {% if request.path.startswith('/category/') %}active{% endif %}" href="#" id="categoriesDropdown" role="button" 
+                               data-bs-toggle="dropdown" aria-expanded="false">
+                                Categories
+                            </a>
+                            <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
+                                <li><a class="dropdown-item {% if request.path == '/category/Akuntansi' %}active{% endif %}" href="/category/Akuntansi">Akuntansi</a></li>
+                                <li><a class="dropdown-item {% if request.path == '/category/Desain%20&%20Arsitektur' %}active{% endif %}" href="/category/Desain%20&%20Arsitektur">Desain & Arsitektur</a></li>
+                                <li><a class="dropdown-item {% if request.path == '/category/Perbankan%20&%20Layanan%20Finansial' %}active{% endif %}" href="/category/Perbankan%20&%20Layanan%20Finansial">Perbankan & Layanan Finansial</a></li>
+                                <li><a class="dropdown-item {% if request.path == '/category/Teknik' %}active{% endif %}" href="/category/Teknik">Teknik</a></li>
+                                <li><a class="dropdown-item {% if request.path == '/category/Teknologi%20Informasi%20&%20Komunikasi' %}active{% endif %}" href="/category/Teknologi%20Informasi%20&%20Komunikasi">Teknologi Informasi & Komunikasi</a></li>
+                            </ul>
+                        </li>
+                        <!-- Dark Mode Toggle -->
+                        <li class="nav-item ms-3">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="darkModeToggle">
+                                <label class="form-check-label" for="darkModeToggle">Dark Mode</label>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container my-5">
+        <section>
+            <h2 class="mb-4">{{ job.job_title }}</h2>
+            <div class="row">
+                <div class="col-md-8">
+                    <p><strong>Company:</strong> {{ job.company }}</p>
+                    <p><strong>Location:</strong> {{ job.location }}</p>
+                    <p><strong>Category:</strong> {{ job.category }}</p>
+                    <p><strong>Subcategory:</strong> {{ job.subcategory }}</p>
+                    <p><strong>Type:</strong> {{ job.type }}</p>
+                    <hr>
+                    <h4>Description:</h4>
+                    <p>{{ job.descriptions }}</p>
+                </div>
+                <div class="col-md-4">
+                    <!-- Anda bisa menambahkan elemen tambahan seperti logo perusahaan, informasi kontak, atau lainnya di sini -->
+                </div>
+            </div>
+            <a href="/" class="btn btn-secondary mt-3">
+                <i class="bi bi-house-fill me-2"></i> Back to Home
+            </a>
+        </section>
+    </main>
+
+    <!-- Scroll-to-Top Button -->
+    <button id="scrollToTopBtn" class="btn btn-primary" aria-label="Scroll to Top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <!-- About Section -->
+                <div class="col-md-4 mb-3">
+                    <h5>About Us</h5>
+                    <p>Job Search adalah platform utama Anda untuk menemukan pekerjaan impian dan terhubung dengan perusahaan-perusahaan terkemuka di seluruh dunia.</p>
+                </div>
+                <!-- Quick Links -->
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-white"><i class="bi bi-house me-2"></i>Home</a></li>
+                        <li><a href="/category/Akuntansi" class="text-white"><i class="bi bi-briefcase me-2"></i>Akuntansi</a></li>
+                        <li><a href="/category/Desain%20&%20Arsitektur" class="text-white"><i class="bi bi-gear me-2"></i>Desain & Arsitektur</a></li>
+                        <li><a href="/category/Perbankan%20&%20Layanan%20Finansial" class="text-white"><i class="bi bi-cash me-2"></i>Perbankan & Layanan Finansial</a></li>
+                        <li><a href="/category/Teknik" class="text-white"><i class="bi bi-tools me-2"></i>Teknik</a></li>
+                        <li><a href="/category/Teknologi%20Informasi%20&%20Komunikasi" class="text-white"><i class="bi bi-laptop me-2"></i>Teknologi Informasi & Komunikasi</a></li>
+                    </ul>
+                </div>
+                <!-- Social Media -->
+                <div class="col-md-4 mb-3">
+                    <h5>Follow Us</h5>
+                    <a href="#" class="text-white me-3"><i class="bi bi-facebook fs-4"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-twitter fs-4"></i></a>
+                    <a href="#" class="text-white me-3"><i class="bi bi-linkedin fs-4"></i></a>
+                    <a href="#" class="text-white"><i class="bi bi-instagram fs-4"></i></a>
+                </div>
+            </div>
+            <hr class="bg-white">
+            <p class="text-center mb-0">&copy; 2024 Job Search Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- AOS JS -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
